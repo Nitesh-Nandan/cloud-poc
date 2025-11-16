@@ -1,0 +1,27 @@
+# Example terraform.tfvars file
+# Copy this file to terraform.tfvars and fill in your values
+# terraform.tfvars is gitignored to prevent accidental credential exposure
+
+# Required Variables
+project_id = "your-gcp-project-id"  # Replace with your GCP project ID
+
+# Optional Variables (defaults provided)
+region      = "us-central1"         # Free tier eligible region
+zone        = "us-central1-a"       # Free tier eligible zone
+environment = "dev"                 # Environment name
+
+# Feature Flags - Enable/disable resources
+create_compute_instance = false     # Set to true to create f1-micro VM
+create_storage_bucket   = true      # Set to true to create storage bucket
+
+# Resource Configuration
+machine_type    = "f1-micro"        # Free tier machine type
+bucket_location = "US"              # Free tier bucket location
+
+# Custom Labels
+labels = {
+  managed_by = "terraform"
+  project    = "personal-cloud"
+  owner      = "your-name"
+}
+
